@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Weather Dashboard</title>
+    <link rel="stylesheet" href="./assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo"><i class="fas fa-bolt"></i></div>
+            <nav>
+                <div class="nav-item active" id="nav-dashboard" title="Dashboard"><i class="fas fa-columns"></i></div>
+                <div class="nav-item" id="nav-map" title="Xarita"><i class="fas fa-map-marked-alt"></i></div>
+                <div class="nav-item" id="nav-stats" title="Statistika"><i class="fas fa-chart-pie"></i></div>
+                <div class="nav-item" id="nav-settings" title="Sozlamalar"><i class="fas fa-cog"></i></div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-wrapper">
+                    <input type="text" id="city-input" placeholder="Shaharni qidirish...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="profile-area">
+                    <i class="far fa-bell"></i>
+                    <img src="https://ui-avatars.com/api/?name=User&background=38bdf8&color=fff" alt="User">
+                </div>
+            </header>
+            <div id="dashboard-section">
+                <section class="weather-grid">
+                    <div class="hero-card prof-card">
+                        <div class="hero-text">
+                            <h2 id="city">Toshkent, UZ</h2>
+                            <p id="description">Havo holati kutilmoqda...</p>
+                            <h1 id="main-temp">--°<span>c</span></h1>
+                        </div>
+                        <div class="hero-icon">
+                            <i id="main-icon" class="fas fa-sun"></i>
+                        </div>
+                    </div>
+
+                    <div class="details-panel prof-card">
+                        <h3 class="card-title">Havo tafsilotlari</h3>
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <i class="fas fa-temperature-half"></i>
+                                <div class="text">
+                                    <p>His qilinishi</p>
+                                    <span id="feels-like">--°</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-droplet"></i>
+                                <div class="text">
+                                    <p>Namlik</p>
+                                    <span id="humidity">--%</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-wind"></i>
+                                <div class="text">
+                                    <p>Shamol</p>
+                                    <span id="wind">-- km/h</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-eye"></i>
+                                <div class="text">
+                                    <p>Ko'rinuvchanlik</p>
+                                    <span id="visibility">-- km</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="prof-card small-card">
+                        <h3 class="card-title">Bugungi prognoz (Har 3 soatda)</h3>
+                        <div id="hourly-forecast-list" class="forecast-container">
+                        </div>
+                    </div>
+
+                    <div class="prof-card small-card">
+                        <h3 class="card-title">5 kunlik prognoz</h3>
+                        <div id="weekly-forecast-list" class="forecast-container-vertical">
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+
+</body>
+<script src="./assets/script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+</html>

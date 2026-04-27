@@ -1,0 +1,421 @@
+:root {
+    --bg-color: #0b0e11;
+    --sidebar-bg: #161b22;
+    --card-bg: #1c2128;
+    --accent: #38bdf8;
+    --text-main: #f0f6fc;
+    --text-dim: #8b949e;
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+/* Asosiy fon va matnlar uchun */
+body {
+    margin: 0;
+    padding: 0;
+    color: #ffffff !important;
+    /* Barcha matnlarni oq qilamiz */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url('https://images.pexels.com/photos/18684929/pexels-photo-18684929.jpeg?_gl=1*5q8kif*_ga*MTI3ODExOTcyMC4xNzc3MzAxMzk0*_ga_8JE65Q40S6*czE3NzczMDEzOTMkbzEkZzEkdDE3NzczMDE5NzYkajYwJGwwJGgw');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* Kartalar (Glassmorphism effektini to'g'rilash) */
+.prof-card {
+    background: rgba(255, 255, 255, 0.1) !important;
+    /* Shaffof oq fon */
+    backdrop-filter: blur(15px) saturate(150%);
+    /* Orqa fonni chiroyli xira qilish */
+    -webkit-backdrop-filter: blur(15px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border-radius: 24px;
+}
+
+/* Matnlar ko'rinishi uchun alohida e'tibor */
+h1,
+h2,
+h3,
+p,
+span,
+div {
+    color: #ffffff !important;
+    /* To'q fonda oq matn bo'lishi shart */
+}
+
+.card-title,
+.hero-text p,
+.detail-item p {
+    color: rgba(255, 255, 255, 0.8) !important;
+    /* Kichik matnlar biroz shaffof oq */
+}
+
+/* Ikonkalar chiqmayotgan bo'lsa (FontAwesome uchun) */
+.fas,
+.far,
+.fab {
+    color: #38bdf8 !important;
+    /* Ikonkalarni moviy rangga qaytaramiz */
+    display: inline-block !important;
+}
+
+/* Qidiruv qismi */
+.search-wrapper {
+    background: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.search-wrapper input {
+    color: white !important;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 80px;
+    background: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+    border-right: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 24px;
+    color: var(--accent);
+    margin-bottom: 50px;
+}
+
+.nav-item {
+    color: var(--text-dim);
+    margin-bottom: 35px;
+    cursor: pointer;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+#city-input:-webkit-autofill,
+#city-input:-webkit-autofill:hover,
+#city-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #fff;
+    -webkit-box-shadow: 0 0 0px 1000px var(--card-bg) inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.nav-item.active {
+    color: var(--accent);
+}
+
+.nav-item:hover {
+    color: #fff;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.search-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 15px;
+    display: flex;
+    width: 400px;
+}
+
+.search-wrapper input {
+    background: none;
+    border: none;
+    color: #fff;
+    flex: 1;
+    outline: none;
+    padding-left: 10px;
+}
+
+.search-wrapper button {
+    background: none;
+    border: none;
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.profile-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--text-dim);
+}
+
+.profile-area img {
+    width: 40px;
+    border-radius: 50%;
+}
+
+/* Grid */
+.weather-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+
+/* Kartalar uchun */
+.prof-card {
+    background: linear-gradient(135deg, #1c2128 0%, #171a1d 100%);
+    /* Chuqurroq gradient */
+    border-radius: 24px;
+    padding: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    /* Yana ham nozikroq chegara */
+
+    /* Realistik soya - "ichkariga" botgan effekt bilan */
+    box-shadow: inset 1px 1px 1px 0px rgba(255, 255, 255, 0.03),
+        8px 8px 16px 0px rgba(0, 0, 0, 0.3);
+
+    transition: transform 0.2s;
+    /* Silliq effekt */
+}
+
+/* Siltash effekti */
+.prof-card:hover {
+    transform: translateY(-5px);
+    /* Biroz yuqoriga ko'tariladi */
+}
+
+/* Ikonka uchun (hajmini to'g'irlash va soya) */
+.hero-icon img {
+    max-width: 150px;
+    height: auto;
+    /* Realistik yorug'lik effekti */
+    filter: drop-shadow(0 10px 30px rgba(56, 189, 248, 0.2));
+}
+
+.hero-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #1c2128 0%, #2d333b 100%);
+}
+
+.hero-text h2 {
+    font-size: 32px;
+    margin: 0;
+}
+
+.hero-text p {
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.hero-text h1 {
+    font-size: 90px;
+    margin: 0;
+    font-weight: 200;
+}
+
+.hero-text h1 span {
+    font-size: 30px;
+    vertical-align: top;
+    color: var(--accent);
+}
+
+.nav-item {
+    cursor: pointer; /* Sichqoncha borganda ko'rsatkich o'zgarishi uchun */
+    pointer-events: auto !important; /* Bosish hodisasi ishlashini kafolatlaydi */
+}
+
+.nav-item i {
+    pointer-events: none; /* Ikonkaning o'zi emas, uni o'rab turgan div bosilishi uchun */
+}
+
+/* Prognozlar konteyneri */
+.forecast-container {
+    display: flex !important;
+    /* Yonma-yon turishi shart */
+    gap: 20px;
+    overflow-x: auto;
+    /* Agar ko'payib ketsa, yonga surish uchun */
+    padding: 10px 0;
+    min-height: 100px;
+}
+
+/* Ichidagi matnlar ko'rinishi uchun */
+.forecast-item p,
+.forecast-item span {
+    color: #ffffff !important;
+    display: block;
+}
+
+/* 5 kunlik prognoz (Vertical) */
+.forecast-container-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.hero-icon i {
+    font-size: 120px;
+    color: #ffb703;
+    filter: drop-shadow(0 0 20px rgba(255, 183, 3, 0.4));
+}
+
+/* Details */
+.card-title {
+    font-size: 18px;
+    margin-bottom: 25px;
+    color: var(--text-dim);
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.detail-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.detail-item i {
+    color: var(--accent);
+    font-size: 20px;
+    width: 25px;
+    text-align: center;
+}
+
+.detail-item p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+.detail-item span {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.small-card {
+    min-height: 150px;
+}
+
+/* --- MOBIL MOSLASHUV (RESPONSIVE) --- */
+
+@media (max-width: 850px) {
+    .app-container {
+        flex-direction: column;
+        /* Sidebar tepaga chiqadi */
+        height: auto;
+        overflow-y: scroll;
+    }
+
+    .sidebar {
+        width: 100% !important;
+        height: 70px !important;
+        flex-direction: row !important;
+        padding: 0 20px !important;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: var(--sidebar-bg);
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    .logo {
+        margin-bottom: 0 !important;
+    }
+
+    .nav-item {
+        margin-bottom: 0 !important;
+    }
+
+    .main-content {
+        padding: 15px !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .top-bar {
+        flex-direction: column-reverse;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .search-wrapper {
+        width: 100% !important;
+    }
+
+    /* Gridni bitta ustunga aylantiramiz */
+    .weather-grid {
+        display: block !important;
+        /* Gridni o'chirib, elementlarni ustma-ust qilamiz */
+    }
+
+    .prof-card {
+        margin-bottom: 20px;
+        /* Kartalar orasida masofa */
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .hero-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px !important;
+    }
+
+    .hero-text h1 {
+        font-size: 70px !important;
+    }
+
+    .hero-icon i {
+        font-size: 80px !important;
+        margin-top: 10px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr 1fr !important;
+        /* Tafsilotlar 2 tadan tursin */
+    }
+}
+
+@media (max-width: 480px) {
+    .details-grid {
+        grid-template-columns: 1fr !important;
+        /* Kichik telefonlarda bitta ustun */
+    }
+
+    .hero-text h1 {
+        font-size: 50px !important;
+    }
+}
